@@ -1,163 +1,35 @@
-"use strict";
-
-document.documentElement.classList.add("js");
-
-// 모바일 메뉴는 링크 선택, 바깥쪽 클릭, Escape 키로 닫힙니다.
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector("#navigation");
-const narrowNavigation = window.matchMedia("(max-width: 69rem)");
-
-function setMenu(open) {
-  navigation.classList.toggle("is-open", open);
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.querySelector(".sr-only").textContent = open ? "메뉴 닫기" : "메뉴 열기";
+const $=s=>document.querySelector(s)
+// 공개할 이메일이 생기면 아래 따옴표 사이에 입력하세요.
+const email=''
+if(email){let a=document.createElement('a');a.href='mailto:'+email;a.textContent=email;$('#notice').textContent='문의 내용을 복사한 뒤 이메일로 보내 주세요. ';$('#notice').append(a)}
+function menu(open){$('#toggle').setAttribute('aria-expanded',open);$('#nav').classList.toggle('show',open)}
+$('#toggle').onclick=()=>menu(!$('#nav').classList.contains('show'))
+document.addEventListener('click',e=>{if(!e.target.closest('#toggle'))menu(false);let a=e.target.closest('[data-topic]');if(a)$('#topic').value=a.dataset.topic})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+// 이달의 시간표 : 한 줄에 시간과 수업 내용을 적습니다.
+const times=[
+'0~4분 주문 상황 살펴보기','4~12분 주문 순서 시연','12~22분 메뉴판 사진 찍기','22~30분 사진을 확대해 가격 읽기','30~40분 포장 · 유자차 · 따뜻하게 선택','40~48분 2잔을 1잔으로 바꾸고 3,000원 확인','48~57분 혼자 주문하고 사진과 합계 비교','57~60분 확인한 내용 나누기']
+function rows(id,list){$(id).innerHTML=list.map(s=>'<div class="row"><b>'+s.slice(0,s.indexOf(' '))+'</b>'+s.slice(s.indexOf(' ')+1)+'</div>').join('')}
+rows('#times',times)
+rows('#history',["2026.09 인천 연수구청 · AI 활용 교육", "2025.09~12·2026 인천동구노인복지관 · 시니어 스마트폰·키오스크·AI 활용", "2025.11 인천도화초등학교 · 어린이 언플러그드 코딩", "2025.08 강화미래교육지원센터 학부모배움터 · 학부모 대상 AI 활용 교육", "2025.07 함박종합복지관 · 어린이 언플러그드 코딩", "2025.05~12 인천장애인발달센터 외 · 스마트폰·AI 활용, 디지털 기초와 ITQ 실습", "2025.03~11 안산 이호초등학교 병설유치원 · 유아 언플러그드 코딩", "2025 시흥시 배곧동 노인정 · 시니어 스마트폰 활용", "2025.01~02 시흥시 담쟁이 · 시니어 스마트폰 활용", "2024.09 승지초등학교 · 캡컷을 활용한 영상 편집", "2024~2025 KACE 시흥 · 시니어·아동 디지털 기초 교육 및 운영 지원", "2003~2010 에듀박스·조이넷스쿨 · 초등 방과후 컴퓨터 교육 운영·관리"])
+const pics=['스마트폰으로 증명사진 찍기','생성형 AI로 사진 편집하기','키오스크로 유자차 한 잔 주문하기','스마트폰과 키오스크 그림 짝 맞추기']
+function img(i){return '<img src="assets/images/p-00'+(i+1)*2+'.jpg" alt="'+pics[i]+'">'}
+const courses=[
+[0,'스마트폰 활용 교육','찍은 사진을 카카오톡으로 보내요.','스마트폰 기초 및 환경 설정','카카오톡과 생활 편의 앱','사진 및 동영상 촬영','생활 속 디지털 서비스'],
+[2,'키오스크 활용 교육','음료를 고르고 수량을 확인해요.','무인기기 기본 사용법','카페 및 음식점 주문','영화관 좌석 선택','병원 및 공공기관 무인기기 활용'],
+[1,'AI 활용 교육','모임 안내 문자를 함께 다듬어요.','생성형 AI 기초','ChatGPT 및 Gemini 활용','AI 글쓰기와 이미지 제작','생활 속 AI 활용','강사를 위한 강의계획서 및 PPT 제작']]
+$('#cards').innerHTML=courses.map(([i,t,s,...a])=>`<article>${img(i)}<div class="pad"><h3>${t}</h3>${s}<details><summary>자세히 보기</summary><ul>${a.map(x=>'<li>'+x+'</li>').join('')}</ul></details><a href="#contact" data-topic="${t}">강의 문의 ↗</a></div></article>`).join('')
+$('#photos').innerHTML=pics.map((t,i)=>`<button>${img(i)}<span>${t} ＋</span></button>`).join('')
+const dialog=$('dialog')
+document.querySelectorAll('#photos button').forEach((el,i)=>el.onclick=()=>{let im=$('dialog img');im.src=el.querySelector('img').src;im.alt=pics[i];dialog.showModal()})
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+// 게임 파일은 games 폴더의 0.html부터 순서대로 연결됩니다.
+$('#play').innerHTML=['밀어서 충전완료','치킨차차','다빈치코드','그림 이름 스피드 퀴즈','할리갈리','슬리핑 퀸즈'].map((t,i)=>`<a href="games/${i}.html" target="_blank" rel="noopener"><img src="assets/images/game${i}.jpg" alt=""><span>${t} ↗</span></a>`).join('')
+$('#contact form').onsubmit=async e=>{
+ e.preventDefault();let fields=[...document.querySelectorAll('label')],out=$('#backup')
+ out.hidden=true
+ if(!fields.some(l=>l.firstElementChild.value.trim())){$('#msg').textContent='문의할 내용을 먼저 입력해 주세요.';return}
+ out.value='윤쌤클래스 출강 문의\n'+fields.map(l=>l.firstChild.textContent+' : '+(l.firstElementChild.value.trim()||'협의')).join('\n')
+ try{await navigator.clipboard.writeText(out.value)}catch{out.hidden=false;out.select();if(!document.execCommand('copy')){$('#msg').textContent='아래 내용을 선택해 직접 복사해 주세요.';return}out.hidden=true}
+ $('#msg').textContent='복사했습니다. 이메일이나 메시지에 붙여넣어 보내 주세요.'
 }
-
-menuButton.addEventListener("click", () => setMenu(!navigation.classList.contains("is-open")));
-narrowNavigation.addEventListener("change", () => setMenu(false));
-navigation.addEventListener("click", (event) => {
-  const link = event.target.closest("a");
-  if (!link || !navigation.classList.contains("is-open")) return;
-  setMenu(false);
-  document.querySelector(link.hash)?.focus({ preventScroll: true });
-});
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".site-header")) setMenu(false);
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && navigation.classList.contains("is-open")) {
-    setMenu(false);
-    menuButton.focus();
-  }
-});
-
-const topButton = document.querySelector(".top-button");
-function updateTopButton() {
-  topButton.hidden = window.scrollY < 280 && document.activeElement !== topButton;
-}
-window.addEventListener("scroll", updateTopButton, { passive: true });
-topButton.addEventListener("click", () => {
-  document.querySelector(".site-header .brand").focus({ preventScroll: true });
-});
-topButton.addEventListener("blur", () => window.requestAnimationFrame(updateTopButton));
-updateTopButton();
-
-// 갤러리 이미지는 원본 이미지 링크를 그대로 사용합니다.
-const galleryItems = [...document.querySelectorAll(".gallery-link")];
-const dialog = document.querySelector("#material-dialog");
-const largeImage = document.querySelector("#material-image");
-const imageTitle = document.querySelector("#material-title");
-const imageCaption = document.querySelector("#material-caption");
-const imageCount = document.querySelector("#material-count");
-let currentImage = 0;
-let galleryTrigger;
-
-function showMaterial(index) {
-  currentImage = (index + galleryItems.length) % galleryItems.length;
-  const item = galleryItems[currentImage];
-  const caption = item.parentElement.querySelector("figcaption");
-  imageTitle.textContent = caption.querySelector("strong").textContent;
-  imageCaption.textContent = caption.querySelector("span").textContent;
-  largeImage.alt = item.querySelector("img").alt;
-  largeImage.src = item.href;
-  imageCount.textContent = `${currentImage + 1} / ${galleryItems.length}`;
-}
-
-galleryItems.forEach((item, index) => {
-  item.addEventListener("click", (event) => {
-    if (typeof dialog.showModal !== "function" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    galleryTrigger = item;
-    showMaterial(index);
-    dialog.showModal();
-    document.body.classList.add("dialog-open");
-  });
-});
-document.querySelector("#material-prev").addEventListener("click", () => showMaterial(currentImage - 1));
-document.querySelector("#material-next").addEventListener("click", () => showMaterial(currentImage + 1));
-dialog.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft") showMaterial(currentImage - 1);
-  if (event.key === "ArrowRight") showMaterial(currentImage + 1);
-});
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
-});
-dialog.addEventListener("close", () => {
-  document.body.classList.remove("dialog-open");
-  galleryTrigger?.focus({ preventScroll: true });
-});
-
-// 이달의 강의 이름은 메인 페이지 제목과 문의 항목에 함께 반영합니다.
-const inquiry = document.querySelector("#inquiry");
-const course = document.querySelector("#preferred-course");
-const monthlyTitle = document.querySelector("#monthly .feature h3").textContent.trim();
-course.querySelector('option[value="monthly"]').textContent = monthlyTitle;
-
-document.querySelectorAll("[data-course]").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    course.value = link.dataset.course;
-    resetCopyFeedback();
-  });
-});
-
-// index.html의 문의 폼 data-email에 공개 이메일을 입력하면 메일 앱 작성 기능이 켜집니다.
-const publicEmail = inquiry.dataset.email.trim();
-const emailButton = document.querySelector("#email-inquiry");
-const copyButton = inquiry.querySelector('button[type="submit"]');
-const institution = inquiry.elements.namedItem("institution");
-const statusLine = document.querySelector("#form-status");
-const fallback = document.querySelector("#copy-fallback");
-const fallbackText = document.querySelector("#fallback-text");
-emailButton.hidden = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(publicEmail);
-copyButton.disabled = false;
-
-function resetCopyFeedback() {
-  statusLine.textContent = "";
-  fallback.hidden = true;
-}
-
-function messageText() {
-  const data = new FormData(inquiry);
-  const items = [
-    ["기관명", data.get("institution")],
-    ["교육 대상", data.get("audience")],
-    ["희망 강의", course.value ? course.selectedOptions[0].textContent : ""],
-    ["예상 인원", data.get("size") ? `${data.get("size")}명` : ""],
-    ["희망 일정", data.get("period")],
-  ];
-  const fields = items.map(([label, value]) => `${label}: ${String(value ?? "").trim() || "협의"}`);
-  return ["[윤쌤클래스 출강 문의]", "", ...fields, "", "문의 내용", String(data.get("message")).trim() || "협의"].join("\n");
-}
-
-function validateInquiry() {
-  institution.setCustomValidity(institution.value.trim() ? "" : "기관명을 입력해 주세요.");
-  return inquiry.reportValidity();
-}
-
-inquiry.addEventListener("input", () => {
-  institution.setCustomValidity("");
-  resetCopyFeedback();
-});
-inquiry.addEventListener("change", resetCopyFeedback);
-inquiry.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!validateInquiry()) return;
-  const message = messageText();
-  try {
-    await navigator.clipboard.writeText(message);
-    statusLine.textContent = "문의 내용을 복사했습니다. 보내실 곳에 붙여넣으세요.";
-  } catch {
-    fallback.hidden = false;
-    fallbackText.value = message;
-    fallbackText.focus();
-    fallbackText.select();
-    statusLine.textContent = "아래에 선택된 내용을 복사해 주세요. PC에서는 Ctrl+C 또는 Command+C를 누르면 됩니다.";
-  }
-});
-emailButton.addEventListener("click", () => {
-  if (!validateInquiry()) return;
-  const subject = encodeURIComponent("윤쌤클래스 출강 문의");
-  const message = encodeURIComponent(messageText());
-  window.location.href = `mailto:${encodeURIComponent(publicEmail).replace("%40", "@")}?subject=${subject}&body=${message}`;
-});

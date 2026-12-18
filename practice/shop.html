@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>시니어 마트 키오스크 장보기 연습</title>
+<style>
+  :root{
+    --bg:#f5f8fb;
+    --panel:#ffffff;
+    --line:#d9e4ea;
+    --text:#18324a;
+    --blue:#1669c9;
+    --green:#2f9d66;
+    --soft:#eef6ff;
+    --danger:#c94b4b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    background:var(--bg); color:var(--text);
+  }
+  .wrap{max-width:1400px; margin:0 auto; padding:18px}
+  .topbar{
+    background:#fff; border:2px solid var(--line); border-radius:18px;
+    padding:18px 22px; display:flex; justify-content:space-between; align-items:center;
+    gap:16px; margin-bottom:18px;
+  }
+  h1{font-size:30px; margin:0}
+  .hint{font-size:20px; font-weight:700; color:#315a7a; margin-top:6px}
+  button{
+    border:0; border-radius:14px; padding:14px 20px; font-size:20px; font-weight:800;
+    cursor:pointer;
+  }
+  .primary{background:var(--blue); color:#fff}
+  .secondary{background:#e9f2ff; color:#174f8f}
+  .danger{background:#fff0f0; color:var(--danger); border:2px solid #f0caca}
+  .screen{display:none}
+  .screen.active{display:block}
+  .shop-grid{
+    display:grid; grid-template-columns: 1.45fr .75fr; gap:18px;
+  }
+  .panel{
+    background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:18px;
+  }
+  .panel h2{font-size:26px; margin:0 0 16px}
+  .ingredients{
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+  }
+  .card{
+    border:2px solid #dbe7de; border-radius:18px; background:#fff; overflow:hidden;
+    cursor:pointer; transition:.15s; position:relative;
+  }
+  .card:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.08)}
+  .pic{
+    height:145px; display:flex; align-items:center; justify-content:center;
+    font-size:88px; background:linear-gradient(180deg,#fffaf2,#f2f7f4);
+  }
+  .num{
+    position:absolute; left:10px; top:10px; width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; background:#1768b7; color:#fff;
+    font-size:24px; font-weight:900;
+  }
+  .name{font-size:24px; font-weight:900; text-align:center; padding:10px 8px 4px}
+  .meta{font-size:16px; font-weight:700; color:#66788b; text-align:center; padding-bottom:12px}
+  .selected{outline:5px solid #58b981}
+  .cart{
+    min-height:520px; display:flex; flex-direction:column;
+  }
+  .cart-list{display:flex; flex-direction:column; gap:10px; flex:1}
+  .cart-empty{
+    flex:1; border:3px dashed #b9d8c3; border-radius:16px; display:flex; align-items:center;
+    justify-content:center; text-align:center; font-size:24px; color:#6b7f74; padding:25px;
+  }
+  .cart-item{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px; border:2px solid #d9e6df; border-radius:14px; background:#fbfffc;
+  }
+  .cart-item .left{display:flex; align-items:center; gap:12px; font-size:21px; font-weight:800}
+  .cart-item .emoji{font-size:34px}
+  .footer-actions{display:flex; gap:10px; margin-top:16px}
+  .footer-actions button{flex:1}
+  .notice{
+    margin-top:12px; min-height:36px; font-size:20px; font-weight:800; color:#2b6c49;
+  }
+
+  /* kiosk */
+  .kiosk{
+    background:#121820; border-radius:28px; padding:24px; max-width:1100px; margin:0 auto;
+    box-shadow:0 16px 35px rgba(0,0,0,.2);
+  }
+  .kiosk-screen{
+    background:#f7fbfd; border-radius:18px; padding:22px;
+  }
+  .kiosk-title{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    border-bottom:3px solid #d7e4eb; padding-bottom:14px; margin-bottom:16px;
+  }
+  .kiosk-title h2{font-size:30px; margin:0}
+  .scan-list{display:flex; flex-direction:column; gap:12px}
+  .scan-row{
+    display:grid; grid-template-columns:1fr 130px 150px; gap:10px; align-items:center;
+    background:#fff; border:2px solid #dfe8ed; border-radius:14px; padding:12px 14px;
+  }
+  .scan-name{font-size:22px; font-weight:900}
+  .price{font-size:20px; font-weight:800; text-align:right}
+  .status{
+    font-size:18px; font-weight:900; text-align:center; padding:8px; border-radius:12px;
+    background:#fff3d7; color:#8a6300;
+  }
+  .done{background:#e5f7e9; color:#2a7c3b}
+  .scanner{
+    margin-top:18px; border:3px dashed #79a8cd; border-radius:18px; padding:18px;
+    text-align:center; background:#edf7ff;
+  }
+  .scanner .barcode{font-size:55px; letter-spacing:-7px; margin-bottom:8px}
+  .scanner button{min-width:280px}
+  .summary{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    margin-top:18px; padding-top:15px; border-top:3px solid #d7e4eb;
+  }
+  .total{font-size:28px; font-weight:900}
+  .pay-area{display:flex; gap:10px}
+  .pay-area button:disabled{opacity:.4; cursor:not-allowed}
+
+  /* payment */
+  .paybox{
+    max-width:850px; margin:40px auto; background:#fff; border:2px solid var(--line);
+    border-radius:24px; padding:30px; text-align:center;
+  }
+  .card-machine{
+    margin:25px auto; width:280px; height:190px; border-radius:28px; background:#2c3440;
+    position:relative; box-shadow:inset 0 0 0 5px #111;
+  }
+  .slot{
+    position:absolute; left:45px; right:45px; top:70px; height:18px; border-radius:8px;
+    background:#070a0d; box-shadow:0 0 18px #ff4b4b;
+  }
+  .pay-card{
+    width:190px; height:110px; border-radius:16px; background:linear-gradient(135deg,#1b74d8,#76b7ff);
+    color:#fff; margin:10px auto; display:flex; align-items:center; justify-content:center;
+    font-size:25px; font-weight:900; cursor:pointer; box-shadow:0 8px 18px rgba(0,0,0,.15);
+  }
+  .success{
+    font-size:38px; font-weight:900; color:#24834e; margin:10px 0 18px;
+  }
+  .receipt{
+    text-align:left; max-width:520px; margin:20px auto; background:#fffdf5; border:2px dashed #bcae8d;
+    padding:18px; font-size:18px;
+  }
+
+  @media(max-width:900px){
+    .shop-grid{grid-template-columns:1fr}
+    .ingredients{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .scan-row{grid-template-columns:1fr}
+    .price,.status{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="screenShop" class="screen active">
+    <div class="topbar">
+      <div>
+        <h1>🛒 필요한 재료를 장바구니에 담아보세요</h1>
+        <div class="hint">냉장고에 없는 재료만 골라 오른쪽 장바구니에 담습니다.</div>
+      </div>
+      <button class="secondary" onclick="resetGame()">처음부터</button>
+    </div>
+
+    <div class="shop-grid">
+      <div class="panel">
+        <h2>상품 진열대</h2>
+        <div id="ingredients" class="ingredients"></div>
+      </div>
+
+      <div class="panel cart">
+        <h2>🛒 장바구니</h2>
+        <div id="cartList" class="cart-list"></div>
+        <div class="notice" id="shopNotice"></div>
+        <div class="footer-actions">
+          <button class="danger" onclick="clearCart()">장바구니 비우기</button>
+          <button class="primary" onclick="finishShopping()">쇼핑 완료</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenKiosk" class="screen">
+    <div class="topbar">
+      <div>
+        <h1>🏪 마트 셀프계산 키오스크</h1>
+        <div class="hint">장바구니 상품을 하나씩 바코드 스캔한 뒤 카드로 결제합니다.</div>
+      </div>
+      <button class="secondary" onclick="goShop()">이전 화면</button>
+    </div>
+
+    <div class="kiosk">
+      <div class="kiosk-screen">
+        <div class="kiosk-title">
+          <h2>상품 스캔</h2>
+          <div style="font-size:19px;font-weight:800">스캔 완료: <span id="scanCount">0</span> / <span id="scanTotal">0</span></div>
+        </div>
+        <div id="scanList" class="scan-list"></div>
+
+        <div class="scanner">
+          <div class="barcode">|||| ||| |||| || |||||</div>
+          <button class="primary" onclick="scanNext()">📟 바코드 스캔</button>
+          <div id="scanNotice" class="notice"></div>
+        </div>
+
+        <div class="summary">
+          <div class="total">합계: <span id="totalPrice">0</span>원</div>
+          <div class="pay-area">
+            <button id="payBtn" class="primary" onclick="goPay()" disabled>💳 카드 결제</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenPay" class="screen">
+    <div class="paybox">
+      <h1>💳 카드 결제</h1>
+      <div class="hint">아래 카드를 눌러 결제기에 넣어보세요.</div>
+
+      <div class="card-machine">
+        <div class="slot"></div>
+      </div>
+
+      <div id="payCard" class="pay-card" onclick="completePayment()">CARD</div>
+      <div id="payGuide" style="font-size:22px;font-weight:800;margin-top:10px">카드를 눌러주세요.</div>
+    </div>
+  </section>
+
+  <section id="screenDone" class="screen">
+    <div class="paybox">
+      <div class="success">✅ 결제가 완료되었습니다</div>
+      <div style="font-size:24px;font-weight:800">장보기와 키오스크 결제를 잘 마쳤습니다.</div>
+      <div id="receipt" class="receipt"></div>
+      <button class="primary" onclick="resetGame()">처음부터 다시하기</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const products = [
+  {id:1, name:"표고버섯", emoji:"🍄", meta:"주재료 · 4~5개", price:3500, needed:false},
+  {id:2, name:"후추", emoji:"🧂", meta:"양념류 · 약간", price:2500, needed:false},
+  {id:3, name:"깨소금", emoji:"🥣", meta:"양념류 · 1큰술", price:3200, needed:true},
+  {id:4, name:"당면", emoji:"🍜", meta:"주재료 · 200g", price:2800, needed:true},
+  {id:5, name:"돼지고기", emoji:"🥩", meta:"고기류 · 150g", price:6900, needed:true},
+];
+
+let cart = [];
+let scanned = new Set();
+
+function renderIngredients(){
+  const box = document.getElementById("ingredients");
+  box.innerHTML = "";
+  products.forEach(p=>{
+    const div = document.createElement("div");
+    div.className = "card" + (cart.includes(p.id) ? " selected":"");
+    div.onclick = ()=>toggleCart(p.id);
+    div.innerHTML = `
+      <div class="num">${p.id}</div>
+      <div class="pic">${p.emoji}</div>
+      <div class="name">${p.name}</div>
+      <div class="meta">${p.meta}</div>`;
+    box.appendChild(div);
+  });
+}
+
+function renderCart(){
+  const box = document.getElementById("cartList");
+  if(cart.length===0){
+    box.innerHTML = `<div class="cart-empty">상품을 누르면<br>장바구니에 담깁니다.</div>`;
+    return;
+  }
+  box.innerHTML = "";
+  cart.forEach(id=>{
+    const p = products.find(x=>x.id===id);
+    const row = document.createElement("div");
+    row.className = "cart-item";
+    row.innerHTML = `
+      <div class="left"><span class="emoji">${p.emoji}</span><span>${p.name}</span></div>
+      <button class="danger" style="padding:8px 12px;font-size:16px" onclick="event.stopPropagation(); removeItem(${p.id})">빼기</button>`;
+    box.appendChild(row);
+  });
+}
+
+function toggleCart(id){
+  const i = cart.indexOf(id);
+  if(i>=0){
+    cart.splice(i,1);
+    document.getElementById("shopNotice").textContent = "장바구니에서 뺐습니다.";
+  } else {
+    cart.push(id);
+    document.getElementById("shopNotice").textContent = "장바구니에 담았습니다.";
+  }
+  renderIngredients();
+  renderCart();
+}
+
+function removeItem(id){
+  cart = cart.filter(x=>x!==id);
+  renderIngredients(); renderCart();
+}
+
+function clearCart(){
+  cart = [];
+  document.getElementById("shopNotice").textContent = "장바구니를 비웠습니다.";
+  renderIngredients(); renderCart();
+}
+
+function finishShopping(){
+  const correct = products.filter(p=>p.needed).map(p=>p.id).sort().join(",");
+  const selected = [...cart].sort().join(",");
+  if(selected !== correct){
+    document.getElementById("shopNotice").textContent = "장바구니를 다시 확인해보세요. 냉장고에 없는 재료만 담아주세요.";
+    return;
+  }
+  scanned.clear();
+  renderKiosk();
+  showScreen("screenKiosk");
+}
+
+function renderKiosk(){
+  const list = document.getElementById("scanList");
+  list.innerHTML = "";
+  cart.forEach(id=>{
+    const p = products.find(x=>x.id===id);
+    const row = document.createElement("div");
+    row.className = "scan-row";
+    row.id = "scan-"+id;
+    row.innerHTML = `
+      <div class="scan-name">${p.emoji} ${p.name}</div>
+      <div class="price">${p.price.toLocaleString()}원</div>
+      <div class="status" id="status-${id}">스캔 전</div>`;
+    list.appendChild(row);
+  });
+  document.getElementById("scanTotal").textContent = cart.length;
+  document.getElementById("scanCount").textContent = scanned.size;
+  document.getElementById("totalPrice").textContent = cart.reduce((s,id)=>s+products.find(p=>p.id===id).price,0).toLocaleString();
+  document.getElementById("payBtn").disabled = true;
+  document.getElementById("scanNotice").textContent = "첫 번째 상품부터 바코드를 스캔해보세요.";
+}
+
+function scanNext(){
+  const nextId = cart.find(id=>!scanned.has(id));
+  if(nextId===undefined){
+    document.getElementById("scanNotice").textContent = "모든 상품의 스캔이 완료되었습니다.";
+    return;
+  }
+  scanned.add(nextId);
+  const p = products.find(x=>x.id===nextId);
+  const status = document.getElementById("status-"+nextId);
+  status.textContent = "스캔 완료";
+  status.classList.add("done");
+  document.getElementById("scanCount").textContent = scanned.size;
+  document.getElementById("scanNotice").textContent = `삑! ${p.name} 스캔 완료`;
+  if(scanned.size===cart.length){
+    document.getElementById("payBtn").disabled = false;
+    document.getElementById("scanNotice").textContent = "모든 상품을 스캔했습니다. 카드 결제를 눌러주세요.";
+  }
+}
+
+function goPay(){
+  if(scanned.size!==cart.length) return;
+  document.getElementById("payGuide").textContent = "카드를 눌러 결제기에 넣어주세요.";
+  showScreen("screenPay");
+}
+
+function completePayment(){
+  document.getElementById("payGuide").textContent = "결제 중입니다...";
+  setTimeout(()=>{
+    const total = cart.reduce((s,id)=>s+products.find(p=>p.id===id).price,0);
+    const lines = cart.map(id=>{
+      const p = products.find(x=>x.id===id);
+      return `<div style="display:flex;justify-content:space-between"><span>${p.name}</span><span>${p.price.toLocaleString()}원</span></div>`;
+    }).join("");
+    document.getElementById("receipt").innerHTML = `
+      <div style="font-weight:900;text-align:center;font-size:22px;margin-bottom:10px">영수증</div>
+      ${lines}
+      <hr>
+      <div style="display:flex;justify-content:space-between;font-weight:900">
+        <span>합계</span><span>${total.toLocaleString()}원</span>
+      </div>`;
+    showScreen("screenDone");
+  },700);
+}
+
+function goShop(){ showScreen("screenShop"); }
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetGame(){
+  cart = [];
+  scanned.clear();
+  document.getElementById("shopNotice").textContent = "";
+  renderIngredients();
+  renderCart();
+  showScreen("screenShop");
+}
+
+renderIngredients();
+renderCart();
+</script>
+</body>
+</html>
