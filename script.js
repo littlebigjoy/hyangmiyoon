@@ -5,7 +5,7 @@ document.documentElement.classList.add("js");
 // 모바일 메뉴는 링크 선택, 바깥쪽 클릭, Escape 키로 닫힙니다.
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
-const narrowNavigation = window.matchMedia("(max-width: 54rem)");
+const narrowNavigation = window.matchMedia("(max-width: 69rem)");
 
 function setMenu(open) {
   navigation.classList.toggle("is-open", open);

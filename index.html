@@ -22,6 +22,7 @@
       <nav id="navigation" class="navigation" aria-label="주 메뉴">
         <a href="#monthly">이달의 강의</a>
         <a href="#programs">강의 프로그램</a>
+        <a href="#boardgames">보드게임</a>
         <a href="#instructor">강사 소개</a>
         <a href="#materials">교육자료</a>
         <a href="#portfolio">강의 활동</a>
@@ -159,6 +160,23 @@
       </div>
     </section>
 
+    <!-- 보드게임 교체 시 아래 체험 링크와 대표 이미지를 함께 바꾸세요. -->
+    <section id="boardgames" class="section" tabindex="-1" aria-labelledby="game-heading">
+      <div class="wrap game-panel">
+        <div>
+          <p class="eyebrow">창의융합 보드게임</p>
+          <h2 id="game-heading">밀어서 충전완료</h2>
+          <p>도시에 불을 켜려면 어떤 입자를 먼저 밀어야 할까요?</p>
+          <p>왼쪽 그림을 보고 오른쪽 판의 입자를 빈칸으로 밀어 보세요.<br>길이 막히면 ‘한 수 시범’을 눌러 다음 움직임을 확인하세요.</p>
+          <div class="actions">
+            <a class="button solid" href="miluseochongjun.html" target="_blank" rel="noopener noreferrer" aria-label="게임 체험하기 (새 창)">게임 체험하기 ↗</a>
+            <a class="text-link" href="#contact" data-course="창의융합 보드게임">보드게임 강의 문의</a>
+          </div>
+        </div>
+        <img loading="lazy" src="assets/images/puzzle.png" alt="색깔 입자 여덟 개와 빈칸이 있는 퍼즐판">
+      </div>
+    </section>
+
     <section id="instructor" tabindex="-1" class="section instructor" aria-labelledby="instructor-heading">
       <div class="wrap">
         <div class="instructor-intro">
@@ -292,7 +310,7 @@
           <div class="form-grid">
             <label>기관명 <span class="required-label">(필수)</span><input name="institution" type="text" required maxlength="120" autocomplete="organization"></label>
             <label>교육 대상<input name="audience" type="text" maxlength="100" placeholder="예) 스마트폰 입문 시니어"></label>
-            <label>희망 강의<select id="preferred-course" name="course"><option value="">강의 선택</option><option value="monthly">시니어 스마트폰·키오스크 활용</option><option>스마트폰 활용 교육</option><option>키오스크 활용 교육</option><option>AI 활용 교육</option><option>기타 / 협의</option></select></label>
+            <label>희망 강의<select id="preferred-course" name="course"><option value="">강의 선택</option><option value="monthly">시니어 스마트폰·키오스크 활용</option><option>스마트폰 활용 교육</option><option>키오스크 활용 교육</option><option>AI 활용 교육</option><option>창의융합 보드게임</option><option>기타 / 협의</option></select></label>
             <label>예상 인원<input name="size" type="number" min="1" step="1" inputmode="numeric" placeholder="예) 12"></label>
             <label class="wide">희망 일정<input name="period" type="text" maxlength="120" placeholder="예) 1월 중 화요일 오전"></label>
             <label class="wide">문의 내용<textarea name="message" rows="4" maxlength="2000" placeholder="교육 장소, 기기 준비 여부 등"></textarea></label>
