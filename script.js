@@ -1,12 +1,10 @@
 const $=s=>document.querySelector(s)
-// 공개할 이메일이 생기면 아래 따옴표 사이에 입력하세요.
-const email=''
-if(email){let a=document.createElement('a');a.href='mailto:'+email;a.textContent=email;$('#notice').textContent='문의 내용을 복사한 뒤 이메일로 보내 주세요. ';$('#notice').append(a)}
+const email='kkoma2040@naver.com'
+if(email){let a=document.createElement('a');a.href='mailto:'+email;a.textContent=email;$('#notice').textContent='문의 내용을 작성한 뒤 이메일 보내기를 누르세요. 메일 앱에서 전송을 완료해 주세요. 받는 주소: ';$('#notice').append(a)}
 function menu(open){$('#toggle').setAttribute('aria-expanded',open);$('#nav').classList.toggle('show',open)}
 $('#toggle').onclick=()=>menu(!$('#nav').classList.contains('show'))
 document.addEventListener('click',e=>{if(!e.target.closest('#toggle'))menu(false);let a=e.target.closest('[data-topic]');if(a)$('#topic').value=a.dataset.topic})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-// 이달의 시간표 : 한 줄에 시간과 수업 내용을 적습니다.
 const times=[
 '0~4분 주문 상황 살펴보기','4~12분 주문 순서 시연','12~22분 메뉴판 사진 찍기','22~30분 사진을 확대해 가격 읽기','30~40분 포장 · 유자차 · 따뜻하게 선택','40~48분 2잔을 1잔으로 바꾸고 3,000원 확인','48~57분 혼자 주문하고 사진과 합계 비교','57~60분 확인한 내용 나누기']
 function rows(id,list){$(id).innerHTML=list.map(s=>'<div class="row"><b>'+s.slice(0,s.indexOf(' '))+'</b>'+s.slice(s.indexOf(' ')+1)+'</div>').join('')}
@@ -23,13 +21,17 @@ $('#photos').innerHTML=pics.map((t,i)=>`<button>${img(i)}<span>${t} ＋</span></
 const dialog=$('dialog')
 document.querySelectorAll('#photos button').forEach((el,i)=>el.onclick=()=>{let im=$('dialog img');im.src=el.querySelector('img').src;im.alt=pics[i];dialog.showModal()})
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-// 게임 파일은 games 폴더의 0.html부터 순서대로 연결됩니다.
 $('#play').innerHTML=['밀어서 충전완료','치킨차차','다빈치코드','그림 이름 스피드 퀴즈','할리갈리','슬리핑 퀸즈'].map((t,i)=>`<a href="games/${i}.html" target="_blank" rel="noopener"><img src="assets/images/game${i}.jpg" alt=""><span>${t} ↗</span></a>`).join('')
 $('#contact form').onsubmit=async e=>{
- e.preventDefault();let fields=[...document.querySelectorAll('label')],out=$('#backup')
- out.hidden=true
- if(!fields.some(l=>l.firstElementChild.value.trim())){$('#msg').textContent='문의할 내용을 먼저 입력해 주세요.';return}
- out.value='윤쌤클래스 출강 문의\n'+fields.map(l=>l.firstChild.textContent+' : '+(l.firstElementChild.value.trim()||'협의')).join('\n')
- try{await navigator.clipboard.writeText(out.value)}catch{out.hidden=false;out.select();if(!document.execCommand('copy')){$('#msg').textContent='아래 내용을 선택해 직접 복사해 주세요.';return}out.hidden=true}
- $('#msg').textContent='복사했습니다. 이메일이나 메시지에 붙여넣어 보내 주세요.'
+e.preventDefault();let fields=[...document.querySelectorAll('#contact form label')],out=$('#backup')
+out.hidden=true
+if(!fields.some(l=>l.firstElementChild.value.trim())){$('#msg').textContent='문의할 내용을 먼저 입력해 주세요.';return}
+out.value='윤쌤클래스 출강 문의\n'+fields.map(l=>l.firstChild.textContent+' : '+(l.firstElementChild.value.trim()||'협의')).join('\n')
+out.hidden=false;out.readOnly=true;
+$('#msg').textContent='메일 앱이 열리면 보내기를 눌러 주세요. 열리지 않으면 아래 내용을 복사해 '+email+'로 보내 주세요.';
+window.location.href='mailto:'+email+'?subject='+encodeURIComponent('윤쌤클래스 출강 문의')+'&body='+encodeURIComponent(out.value);
+
 }
+
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault()});
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='f12'||((e.ctrlKey||e.metaKey)&&((k==='u')||(e.shiftKey&&['i','j','c'].includes(k))))){e.preventDefault()}});
