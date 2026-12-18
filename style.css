@@ -16,3 +16,5 @@ body{color:var(--ink);line-height:1.82}header{border-color:#eceae2}.logo svg{wid
 
 .degree{border-radius:14px;padding:18px 22px;background:#f3f6ee}.degree strong,.sample b{color:#195f54}.degree span{display:inline-block;margin-left:10px;font-size:16px}.examples{margin-top:52px}.sample b{display:inline-block;min-width:220px}.sample summary{position:relative;padding-right:32px}.sample summary:after{position:absolute;top:0;right:0}.sample p{max-width:760px}.sample{margin:0;padding:20px 0}
 @media(max-width:760px){.sample b,.degree span{display:block;margin:0}.sample b{min-width:0}.row b{overflow-wrap:anywhere}}
+
+#contact .consent{display:flex;align-items:center;gap:10px;font-size:15px}#contact .consent input{width:20px;height:20px;margin:0;flex:none;accent-color:#196357}#contact .privacy-note{font-size:15px;line-height:1.65;margin-top:24px}#contact button:disabled{opacity:.65;cursor:wait;transform:none}#msg[data-state=error]{color:#a12c2c}#msg[data-state=success]{color:#196357}#msg{font-weight:700}

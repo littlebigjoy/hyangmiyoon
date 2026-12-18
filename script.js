@@ -1,6 +1,4 @@
 const $=s=>document.querySelector(s)
-const email='kkoma2040@naver.com'
-if(email){let a=document.createElement('a');a.href='mailto:'+email;a.textContent=email;$('#notice').textContent='문의 내용을 작성한 뒤 이메일 보내기를 누르세요. 메일 앱에서 전송을 완료해 주세요. 받는 주소: ';$('#notice').append(a)}
 function menu(open){$('#toggle').setAttribute('aria-expanded',open);$('#nav').classList.toggle('show',open)}
 $('#toggle').onclick=()=>menu(!$('#nav').classList.contains('show'))
 document.addEventListener('click',e=>{if(!e.target.closest('#toggle'))menu(false);let a=e.target.closest('[data-topic]');if(a)$('#topic').value=a.dataset.topic})
@@ -22,16 +20,26 @@ const dialog=$('dialog')
 document.querySelectorAll('#photos button').forEach((el,i)=>el.onclick=()=>{let im=$('dialog img');im.src=el.querySelector('img').src;im.alt=pics[i];dialog.showModal()})
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 $('#play').innerHTML=['밀어서 충전완료','치킨차차','다빈치코드','그림 이름 스피드 퀴즈','할리갈리','슬리핑 퀸즈'].map((t,i)=>`<a href="games/${i}.html" target="_blank" rel="noopener"><img src="assets/images/game${i}.jpg" alt=""><span>${t} ↗</span></a>`).join('')
-$('#contact form').onsubmit=async e=>{
-e.preventDefault();let fields=[...document.querySelectorAll('#contact form label')],out=$('#backup')
-out.hidden=true
-if(!fields.some(l=>l.firstElementChild.value.trim())){$('#msg').textContent='문의할 내용을 먼저 입력해 주세요.';return}
-out.value='윤쌤클래스 출강 문의\n'+fields.map(l=>l.firstChild.textContent+' : '+(l.firstElementChild.value.trim()||'협의')).join('\n')
-out.hidden=false;out.readOnly=true;
-$('#msg').textContent='메일 앱이 열리면 보내기를 눌러 주세요. 열리지 않으면 아래 내용을 복사해 '+email+'로 보내 주세요.';
-window.location.href='mailto:'+email+'?subject='+encodeURIComponent('윤쌤클래스 출강 문의')+'&body='+encodeURIComponent(out.value);
-
-}
+const inquiry=$('#inquiry');
+inquiry.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!inquiry.reportValidity())return;
+ const btn=inquiry.querySelector('button[type="submit"]'),msg=$('#msg');
+ if(btn.disabled)return;
+ btn.disabled=true;btn.textContent='전송 중…';msg.textContent='문의 내용을 전송하고 있습니다.';msg.dataset.state='pending';
+ try{
+  const data=Object.fromEntries(new FormData(inquiry));
+  const response=await fetch(inquiry.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+  const result=await response.json();
+  const detail=String(result.message||'');
+  if(/activat|confirm|verif/i.test(detail)){
+   msg.textContent='메일 수신 인증이 필요합니다. 강사에게 인증 완료 후 다시 문의해 주세요.';msg.dataset.state='error';return;
+  }
+  if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('submission failed');
+  msg.textContent='전송 요청이 접수되었습니다. 감사합니다. 강사가 확인 후 회신드리겠습니다.';msg.dataset.state='success';inquiry.reset();
+ }catch(error){msg.textContent='전송 결과를 확인하지 못했습니다. 입력 내용은 유지됩니다. 잠시 후 다시 시도하거나 kkoma2040@naver.com으로 문의해 주세요.';msg.dataset.state='error';}
+ finally{btn.disabled=false;btn.textContent='강의 문의 접수하기';}
+});
 
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault()});
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='f12'||((e.ctrlKey||e.metaKey)&&((k==='u')||(e.shiftKey&&['i','j','c'].includes(k))))){e.preventDefault()}});
