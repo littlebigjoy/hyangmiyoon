@@ -1,0 +1,1 @@
+기존 GitHub 저장소의 게시 폴더에 index.html, script.js, style.css 및 games, assets 폴더를 업로드하세요. 기존 assets, games, practice 폴더의 다른 파일은 삭제하지 마세요. README는 업로드하지 않아도 됩니다. 새 게임 2개는 보드게임 메뉴에 연결됩니다. 기존 사진·문서·게임은 기존 저장소 파일에 의존합니다. 실제 배포 및 게임 플레이는 확인하지 않았습니다.

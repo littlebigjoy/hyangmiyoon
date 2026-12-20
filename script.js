@@ -43,3 +43,6 @@ inquiry.addEventListener('submit',async e=>{
 
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault()});
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='f12'||((e.ctrlKey||e.metaKey)&&((k==='u')||(e.shiftKey&&['i','j','c'].includes(k))))){e.preventDefault()}});
+$("#play").insertAdjacentHTML("beforeend", `<a href="games/pig-memory.html" target="_blank" rel="noopener"><img src="assets/images/pig-memory.jpg" alt=""><span>아기돼지 삼 형제 · 민들레 기억탐험 ↗</span></a>`);
+
+$("#play").insertAdjacentHTML("beforeend", `<a href="games/toto-carrot.html" target="_blank" rel="noopener"><img src="assets/images/toto-carrot.jpg" alt=""><span>토토의 당근밭 · 농장길 ↗</span></a>`);
