@@ -1,0 +1,53 @@
+윤쌤클래스 디지털 창작 업데이트 | 2027 소망카드
+기준 원본: https://github.com/littlebigjoy/hyangmiyoon 의 main 브랜치 (2026-12-22 확인)
+원본 index.html, style.css, script.js는 공개 GitHub Pages 응답과 바이트 일치를 확인했습니다.
+현재 GitHub 사이트에는 아직 이 업데이트를 게시하지 않았습니다.
+
+[권장: 변경 파일만 업로드]
+1. GitHub에 로그인하고 https://github.com/littlebigjoy/hyangmiyoon 저장소를 엽니다.
+2. Code 버튼에서 기존 원본 ZIP을 별도로 다운로드해 백업합니다.
+3. YoonClass_DigitalCreative_PATCH.zip 압축을 풉니다.
+4. 저장소의 루트(main 브랜치)에서 Add file → Upload files를 누릅니다.
+5. 압축 해제한 내용 중 index.html, creative 폴더, assets 폴더를 올립니다.
+   assets 내부의 기존 파일은 지우지 않습니다. 새 폴더만 추가하는 구조입니다.
+   이 안내 TXT는 필수 업로드 대상이 아닙니다.
+6. Commit changes에 Add digital creative class 등 설명을 적고 커밋합니다.
+   다른 브랜치/배포 설정을 쓰는 경우 현재 사용 중인 Pages 배포 브랜치에 반영합니다.
+7. 배포가 완료된 뒤 https://littlebigjoy.github.io/hyangmiyoon/ 접속 및 새로고침.
+   교육자료 다음에 '디지털 창작' 메뉴가 나타나는지 확인합니다.
+
+[전체 ZIP]
+YoonClass_DigitalCreative_FULL.zip에는 기존 저장소 전체 원본 + 추가 기능을 담았습니다.
+별도 사본에서 보관하거나 전체 원본이 필요한 경우 사용하세요. 기존 GitHub 저장소에
+업로드할 때는 변경 파일만 올리는 PATCH가 권장됩니다. 기존 파일을 삭제할 필요가 없습니다.
+
+[변경·추가 파일]
+수정: index.html
+추가: creative/creative.css, creative/creative.js, creative/2027-wish-card.html
+추가: assets/images/creative/2027-wish-card-sample.png (AI 완성 샘플)
+추가: assets/images/creative/2027-wish-card-1.png ~ 2027-wish-card-6.png
+추가: assets/pdf/creative/2027-wish-card.pdf (원본 인쇄용 PDF 10쪽 그대로)
+추가: DIGITAL_CREATIVE_업로드안내.txt (본 안내서)
+
+[검수]
+- 기존 파일 56개 중 index.html만 변경, 나머지 55개 파일 바이트 일치 확인.
+- 기존 index.html의 링크와 이미지 및 CSS/JS 참조를 유지했음을 확인.
+- 신규 상세 페이지 및 메인 페이지의 로컬 링크/자원 경로 점검 통과.
+- HTML의 중복 ID 및 페이지 내 잘못된 앵커 없음.
+- 신규 PDF 10쪽 및 원본 바이트 일치, 7종 PNG 파일 열림 확인.
+- 기존 script.js와 신규 creative.js 문법 검사 통과.
+- 자바스크립트 로직 테스트에서 다섯 개 분류, 미등록 분류 안내, 원래 자료 복귀 통과.
+- 반응형 CSS 구현 및 1280px 이하 기존 모바일 메뉴 사용.
+- 브라우저 실행 파일이 없어서 PC/모바일 실화면과 실제 클릭/다운로드 동작,
+  기존 게임의 동작 및 문의 메일 수신은 실제 브라우저에서 검증하지 못했습니다.
+- 공개 배포와 커밋은 실행하지 않았습니다.
+- 완성 샘플의 첫 카드 제목이 '새 송이'로 생성된 오탈자는 상세 화면에서 안내했습니다.
+  실제 PDF는 '소망의 꽃 세 송이'로 정확합니다.
+- 활동 계획은 25~30분으로 안내하며, 수업 참여자의 학습 속도에 따라 조정 가능합니다.
+
+[업로드 후 직접 확인]
+1. PC: 홈의 프로필 사진, 기존 메뉴, 이달의 강의, 보드게임, 키오스크 체험 확인.
+2. 스마트폰: 메뉴 버튼, 디지털 창작 클릭, 화면 가로 넘침 여부 확인.
+3. 디지털 창작: 전체/감성 창작 카드 표시, AI 그림책 등 미등록 분류의 빈 상태 확인.
+4. 완성 작품 보기, 6종 도안 확대, PDF 내려받기(10쪽), 강의 문의 버튼 확인.
+5. 문의 양식은 외부 서비스(기존 FormSubmit)의 계정/수신 상태에 따라 달라집니다.
