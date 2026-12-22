@@ -18,3 +18,18 @@ body{color:var(--ink);line-height:1.82}header{border-color:#eceae2}.logo svg{wid
 @media(max-width:760px){.sample b,.degree span{display:block;margin:0}.sample b{min-width:0}.row b{overflow-wrap:anywhere}}
 
 #contact .consent{display:flex;align-items:center;gap:10px;font-size:15px}#contact .consent input{width:20px;height:20px;margin:0;flex:none;accent-color:#196357}#contact .privacy-note{font-size:15px;line-height:1.65;margin-top:24px}#contact button:disabled{opacity:.65;cursor:wait;transform:none}#msg[data-state=error]{color:#a12c2c}#msg[data-state=success]{color:#196357}#msg{font-weight:700}
+
+/* 2026-12-23: 기존 디자인 보존, 다양한 화면 너비의 레이아웃 보완 */
+@font-face{font-family:ClassSerif;src:url("assets/fonts/yoon-display-serif.woff") format("woff");font-weight:700;font-display:swap}
+:root{--serif:ClassSerif,"Noto Serif KR","Noto Serif CJK KR","AppleMyungjo","Batang",serif}
+img{max-width:100%;height:auto}.split>*{min-width:0}.portrait svg{max-width:100%;height:auto}.logo svg{flex:none}
+.grid>*,.two>*,.feature>*,.bio>*{min-width:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a36d36;outline-offset:4px}
+#toggle{min-height:48px;padding:8px 12px;border:1px solid #c4d5cb;border-radius:10px}
+@media(min-width:1281px){.bar{gap:14px}nav{gap:clamp(10px,1.1vw,19px);font-size:15px}nav a{white-space:nowrap}.logo{flex-shrink:0}nav .btn{padding:10px 17px}}
+@media(max-width:1280px){#toggle{display:block;flex-shrink:0}nav{display:none}nav.show{display:grid;position:absolute;top:100%;background:white;width:100%;left:0;padding:14px 5% 20px;gap:2px;max-height:75vh;overflow:auto;box-shadow:0 12px 22px #142f4520}nav.show a{min-height:48px;display:flex;align-items:center;padding:8px 12px;border-radius:8px}nav.show a:focus,nav.show a:hover{background:#f0f5f0}}
+@media(max-width:390px){.wrap,section{width:92%}.hero .actions .btn{min-height:48px}.hero h1{font-size:clamp(25px,8vw,33px)}.name{padding:7px 10px;font-size:18px}.name span{font-size:9px}.proof a{font-size:14px}.btn{padding:12px 15px}.pad{padding:17px}footer{padding:35px 14px 76px}}
+#typing-practice{padding:0;margin:28px 0 0}.typing-link{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#faf8f1;border:1px solid #e6e7df;border-radius:20px;padding:28px 30px}.typing-link h3{margin:0 0 8px}.typing-link p{margin:0}.typing-link .btn{flex-shrink:0;min-height:48px}.typing-link .label-pill{font-size:14px;color:#195f54;font-weight:bold}
+@media(max-width:760px){.typing-link{align-items:stretch;flex-direction:column;padding:20px;gap:14px}.typing-link .btn{width:100%}}
+#contact .copy-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#contact #copy-manual{font-size:16px;min-height:120px}
+@media(max-width:760px){#contact .copy-row button{width:100%}.top{bottom:65px}}

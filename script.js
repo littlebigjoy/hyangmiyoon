@@ -41,8 +41,16 @@ inquiry.addEventListener('submit',async e=>{
  finally{btn.disabled=false;btn.textContent='강의 문의 접수하기';}
 });
 
-document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault()});
-document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='f12'||((e.ctrlKey||e.metaKey)&&((k==='u')||(e.shiftKey&&['i','j','c'].includes(k))))){e.preventDefault()}});
-$("#play").insertAdjacentHTML("beforeend", `<a href="games/pig-memory.html" target="_blank" rel="noopener"><img src="assets/images/pig-memory.jpg" alt=""><span>아기돼지 삼 형제 · 민들레 기억탐험 ↗</span></a>`);
+$("#play").insertAdjacentHTML("beforeend", `<a href="아기돼지_삼형제_민들레_기억탐험.html" target="_blank" rel="noopener"><img src="assets/images/pig-memory.webp" alt=""><span>아기돼지 삼 형제 · 민들레 기억탐험 ↗</span></a>`);
 
-$("#play").insertAdjacentHTML("beforeend", `<a href="games/toto-carrot.html" target="_blank" rel="noopener"><img src="assets/images/toto-carrot.jpg" alt=""><span>토토의 당근밭 · 농장길 ↗</span></a>`);
+$("#play").insertAdjacentHTML("beforeend", `<a href="토토의_당근밭_농장길.html" target="_blank" rel="noopener"><img src="assets/images/toto-carrot.webp" alt=""><span>토토의 당근밭 · 농장길 ↗</span></a>`);
+
+// 복사만 하는 버튼은 외부 서비스에 내용을 전송하지 않습니다.
+const copyButton=document.getElementById('copy-inquiry');
+if(copyButton)copyButton.addEventListener('click',async()=>{
+ const f=document.getElementById('inquiry'),data=new FormData(f),fields=['기관명','교육 대상','희망 강의','예상 인원','희망 일정','담당자 연락처','email','문의 내용'];
+ const value='[윤쌤클래스 출강 문의]\n'+fields.map(k=>(k==='email'?'회신 이메일':k)+': '+(data.get(k)||'')).join('\n');
+ const manual=document.getElementById('copy-manual'),msg=document.getElementById('msg');
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error('clipboard');await navigator.clipboard.writeText(value);manual.hidden=true;msg.textContent='복사되었습니다. 카카오톡이나 이메일에 붙여넣어 주세요. 자동 전송하지 않았습니다.';msg.dataset.state='success'}
+ catch(e){manual.hidden=false;manual.value=value;manual.focus();manual.select();msg.textContent='자동 복사가 지원되지 않아 내용을 선택했습니다. 복사 메뉴 또는 Ctrl+C를 이용해 주세요.';msg.dataset.state=''}
+});
