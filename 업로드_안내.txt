@@ -1,0 +1,19 @@
+윤쌤클래스 코발트 블루 3D 디자인 + 보드게임 추가
+
+포함 파일
+- index.html: 메인 화면 디자인과 경력 문구 수정, 게임 카드 연결
+- games/serpentina.html: 서펜티나 색깔뱀 교실
+- games/dobble-practice.html: 도블 방식의 독자적인 같은 그림 찾기 연습
+- games/picture-name-quiz.html: 첨부해 주신 그림 이름 스피드 퀴즈
+- style.css, script.js, rights.html: 보내주신 버전의 기존 사이트 파일. 디자인은 index.html 안에도 들어 있습니다.
+
+GitHub Pages 게시 방법
+1. 현재 저장소를 백업합니다.
+2. ZIP을 압축 해제합니다. ZIP 파일 자체를 저장소에 올리지 않습니다.
+3. Pages가 현재 게시하는 폴더에 index.html을 덮어씁니다. 파일 이름은 정확히 index.html이어야 합니다.
+4. games 폴더에 위 세 게임 파일을 추가합니다. style.css, script.js, rights.html은 첨부 파일과 같은 버전일 때만 덮어씁니다.
+5. 기존 assets, practice, creative, games 폴더의 다른 파일은 삭제하지 않습니다. 이 ZIP에 이미지·PDF·기존 게임과 creative 폴더는 포함되지 않습니다.
+6. 커밋 후 배포가 완료되면 메인 화면과 새 게임 3개를 열어 확인합니다.
+
+경력 표기는 제공하신 초등 컴퓨터교육 7년 + 시니어·성인 디지털 교육 3년을 합산했습니다.
+사이트의 실제 GitHub 배포나 문의 전송은 이 파일만으로 확인할 수 없습니다.
