@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="앱을 설치하지 않아도 전화나 문자로 질문할 수 있어요. 웹에서도 이용할 수 있습니다."><title>에이닷올 (A.ll) 사용법 | 윤쌤클래스</title><style>:root{--ink:#242e2a;--muted:#50625a;--green:#225949;--deep:#173e34;--line:#cfdcd4;--paper:#fff;--bg:#f7f5ef;--accent:#e8f1ea;color-scheme:light;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;color:var(--ink);background:var(--bg);line-height:1.65;overflow-wrap:break-word;word-break:keep-all}
+a{color:var(--deep);text-underline-offset:.2em}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a95d00;outline-offset:4px}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-block:14px}
+.brand{font-weight:850;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.top a:not(.brand){font-size:.95rem;font-weight:650;padding:8px 0}
+main{padding-block:30px 48px}
+.hero{padding:clamp(22px,4vw,54px);border:1px solid #d4e0d5;border-radius:24px;background:linear-gradient(135deg,#eaf2e8,#fff 80%);box-shadow:0 6px 24px #163f2110}
+.eyebrow{color:var(--green);font-weight:750;font-size:.94rem;margin:0 0 .5rem}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.3;color:var(--deep);letter-spacing:-.025em}
+h1{font-size:clamp(1.95rem,5vw,3rem);margin:.2em 0 .4em}
+h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:16px}
+h3{font-size:1.25rem;margin-bottom:8px}
+.hero p:last-of-type{font-size:1.08rem;color:var(--muted);max-width:44em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;min-height:52px;border:2px solid var(--green);border-radius:14px;background:var(--green);color:#fff;padding:12px 18px;font-weight:750;line-height:1.4;text-align:center;max-width:100%}
+.button:hover{background:var(--deep)}.button.secondary{background:white;color:var(--green)}.button.secondary:hover{background:#eaf1eb}
+.section{margin-top:36px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{min-width:0;padding:22px;border:1px solid var(--line);border-radius:19px;background:white;box-shadow:0 4px 15px #163f2110}
+.card p{color:var(--muted);margin-bottom:12px}
+.card .button{width:100%;margin-top:8px}
+.card .icon,.step .icon{font-size:2rem;border-radius:17px;width:64px;height:64px;display:grid;place-items:center;background:#e8f0e6;margin-bottom:14px}
+.card.talk .icon{background:#fff1c7}.card.call .icon{background:#e3f0ff}.card.cube .icon{background:#e8f1e7}
+.note{font-size:.94rem;color:var(--muted);margin-top:14px}
+.poster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:24px;align-items:center}
+.poster img{border:1px solid var(--line);border-radius:13px;width:100%;max-width:700px}
+.poster .actions{align-items:flex-start}
+.step{position:relative;min-width:0;padding:20px;background:white;border:1px solid var(--line);border-radius:18px}
+.step .num{display:inline-grid;place-items:center;border-radius:50%;width:34px;height:34px;font-weight:800;background:var(--green);color:white;margin-bottom:12px}
+.step .icon{float:right;margin:0 0 6px 8px}
+.step p{color:var(--muted)}
+.exercise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.87fr);gap:20px;align-items:start}
+.examples{display:grid;gap:12px}
+.example{border:1px solid var(--line);border-radius:16px;background:white;padding:18px}
+.example-title{font-weight:750;color:var(--deep);margin:0 0 8px}
+.prompt{display:block;font-size:1.05rem;line-height:1.65;padding:10px 12px;border-left:4px solid #9cbbac;background:#f0f5f0;border-radius:0 8px 8px 0;margin-bottom:12px}
+.copy-row{display:flex;flex-wrap:wrap;gap:8px}
+.copy-row button{font-size:.94rem;min-height:48px;flex:1}
+.practice{border-radius:23px;border:1px solid var(--line);background:#fff;padding:20px;position:sticky;top:16px}
+.practice .note{margin-top:0;margin-bottom:14px}
+.demo{background:#eef5ef;border:1px solid #c9d8ce;border-radius:17px;padding:16px;display:grid;gap:12px}
+.demo-label{font-size:.8rem;color:#4e6256;font-weight:700;text-align:center}
+.chat{border-radius:14px;padding:13px 15px;max-width:100%;white-space:pre-line;margin:0;font-size:1rem}
+.chat.user{background:var(--deep);color:white;margin-left:12%}
+.chat.reply{background:white;color:var(--ink);border:1px solid #d5e1d8;margin-right:8%}
+#practice-button{width:100%}
+#practice-status{min-height:1.4em;margin-top:8px;font-size:.9rem;color:var(--deep)}
+.safety{border:1px solid #e1ca9c;background:#fff7e5;border-radius:16px;padding:20px}
+.safety ul{margin:8px 0 0;padding-left:1.4em}
+.source{font-size:.9rem;color:var(--muted)}
+.source a{display:inline-block;margin-top:8px;min-height:32px}
+.next{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:32px}
+footer{background:white;border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.9rem}
+footer p{margin-top:5px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exercise,.poster{grid-template-columns:minmax(0,1fr)}.practice{position:static}.poster img{margin:auto}}
+@media(max-width:540px){:root{font-size:17px}.wrap{width:calc(100% - 24px)}main{padding-block:18px 32px}.hero{padding:20px;border-radius:18px}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.section{margin-top:28px}.actions .button,.next .button{flex:1 1 100%}.card,.step,.example,.practice{padding:16px}.top .wrap{gap:4px}.top a:not(.brand){font-size:.87rem}.chat{margin:0!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;font-size:13pt}.top,.actions,.copy-row,.next,#practice-button,#practice-status,footer .note{display:none!important}.wrap{width:100%;max-width:none}.hero,.card,.step,.example,.practice{box-shadow:none;break-inside:avoid}.practice{position:static}.grid,.exercise{grid-template-columns:1fr 1fr}.section{margin-top:18px}.poster{grid-template-columns:1fr 1fr}a{color:inherit}.chat.reply[hidden]{display:block!important}}
+</style></head>
+<body><header class="top"><div class="wrap"><a class="brand" href="index.html#top">윤쌤클래스</a><a href="index.html#top">← 홈페이지로 돌아가기</a></div></header><main class="wrap"><section class="hero"><p class="eyebrow">SKT · 모두의 AI</p><h1>📞 에이닷올 (A.ll)</h1><p>앱을 설치하지 않아도 전화나 문자로 질문할 수 있어요. 웹에서도 이용할 수 있습니다.</p><div class="actions"><a class="button" href="https://all.adot.ai/" target="_blank" rel="noopener noreferrer">공식 서비스 시작하기 ↗</a><a class="button secondary" href="#examples">예제 먼저 연습하기 ↓</a><button class="button secondary" data-print type="button">학습자료 인쇄</button></div><div class="actions"><a class="button secondary" href="tel:15321000">☎ 1532-1000 전화하기</a><a class="button secondary" href="sms:15321000">문자 앱 열기</a></div><p class="note">전화와 문자 버튼은 해당 앱을 엽니다. 직접 번호와 내용을 확인하고 진행하세요.</p></section>
+<section class="section"><h2>따라 하기: 3단계</h2><div class="grid"><article class="step"><span class="num">1</span><span class="icon" aria-hidden="true">📱</span><h3>전화 또는 문자 열기</h3><p>스마트폰의 전화 앱이나 문자 앱을 여세요.</p></article><article class="step"><span class="num">2</span><span class="icon" aria-hidden="true">☎️</span><h3>공식 번호 입력</h3><p>1532-1000으로 전화하거나 문자를 작성하세요.</p></article><article class="step"><span class="num">3</span><span class="icon" aria-hidden="true">💬</span><h3>질문하고 결과 확인</h3><p>궁금한 내용을 말하거나 문자로 보낸 뒤 안내를 확인하세요.</p></article></div><p class="note">처음 이용할 때 로그인이나 이용약관 확인이 필요할 수 있습니다. 화면과 버튼 이름은 바뀔 수 있습니다.</p></section>
+<section class="section" id="examples"><h2>생활 속 예제 3가지</h2><p class="note" style="margin:0 0 16px">질문을 복사해 실제 AI 서비스에 붙여 넣거나, 예제 체험을 눌러 먼저 연습해 보세요.</p><div class="exercise"><div class="examples"><article class="example" data-answer="두부부침을 만들어 보세요. 물기를 닦은 두부를 썰어 팬에 기름을 조금 두르고 앞뒤로 익힌 뒤 간장 양념을 곁들이면 됩니다."><p class="example-title">🍲 간단한 요리</p><p class="prompt">두부로 만들 수 있는 간단한 반찬을 한 가지 알려 줘.</p><div class="copy-row"><button type="button" class="button secondary" data-copy>질문 복사</button><button type="button" class="button" data-practice>예제 체험</button></div></article><article class="example" data-answer="할 일을 적고 중요한 순서대로 정리하세요. 시간을 정한 뒤 완료한 일에 체크 표시를 해 보세요."><p class="example-title">🗓️ 일정 정리</p><p class="prompt">내일 오전에 할 일을 정리할 수 있도록 목록을 만드는 방법을 알려 줘.</p><div class="copy-row"><button type="button" class="button secondary" data-copy>질문 복사</button><button type="button" class="button" data-practice>예제 체험</button></div></article><article class="example" data-answer="따뜻하게 도와주셔서 정말 감사합니다. 덕분에 큰 힘이 되었어요."><p class="example-title">✉️ 감사 인사</p><p class="prompt">도움을 준 이웃에게 보낼 감사 문자를 두 문장으로 써 줘.</p><div class="copy-row"><button type="button" class="button secondary" data-copy>질문 복사</button><button type="button" class="button" data-practice>예제 체험</button></div></article></div><aside class="practice" id="practice-area"><h3>연습용 대화 화면</h3><p class="note">이곳은 인터넷 AI가 아닙니다. 미리 준비한 질문과 예시 답변을 보여 드립니다.</p><div class="demo"><p class="demo-label">질문과 답변 예시 · 교육용</p><p class="chat user" id="practice-question">두부로 만들 수 있는 간단한 반찬을 한 가지 알려 줘.</p><button type="button" class="button" id="practice-button">예시 답변 확인하기 ↓</button><p class="chat reply" id="practice-answer" hidden>두부부침을 만들어 보세요. 물기를 닦은 두부를 썰어 팬에 기름을 조금 두르고 앞뒤로 익힌 뒤 간장 양념을 곁들이면 됩니다.</p></div><p id="practice-status" role="status" aria-live="polite"></p><a class="button secondary" href="https://all.adot.ai/" target="_blank" rel="noopener noreferrer">실제 AI에 질문하러 가기 ↗</a></aside></div></section>
+<aside class="section safety"><h3>안전하게 이용하세요</h3><ul><li>주민등록번호, 비밀번호, 인증번호, 카드번호를 질문에 적지 마세요.</li><li>AI 답변은 틀릴 수 있습니다. 건강·금융·공공신청 등 중요한 내용은 공식 기관에 확인하세요.</li><li>가입·예약·결제는 내용을 직접 확인한 뒤 진행하세요. 통화·문자·데이터 요금이 발생할 수 있습니다.</li></ul></aside><div class="section source"><strong>공식 정보 확인</strong><p>자료 확인일: 2026.12.28. 서비스 기능과 화면은 변경될 수 있습니다.</p>
+<a class="source-link" href="https://ai4all.go.kr/page/service" target="_blank" rel="noopener noreferrer">모두의 AI 공식 서비스 안내 ↗</a><br>
+<a class="source-link" href="https://www.korea.kr/multi/visualNewsView.do?newsId=148978086" target="_blank" rel="noopener noreferrer">과학기술정보통신부 출시 안내 (정책브리핑) ↗</a>
+<br><a class="source-link" href="https://ai4all.go.kr/assets/img/svc-skt.webp" target="_blank" rel="noopener noreferrer">정부 공식 이용 예시 이미지 보기 ↗</a>
+</div><div class="next"><a class="button secondary" href="modoo-ai.html">← 모두의 AI 목록</a><a class="button" href="ai-eeumcube.html">다음: 이음큐브 →</a></div></main><footer><div class="wrap"><strong>윤쌤클래스 · 윤향미</strong><p>천천히, 함께, 스스로 할 수 있을 때까지.</p><p class="note">독립적으로 제작한 교육자료이며 각 서비스의 공식 운영기관이 아닙니다.</p></div></footer><script>"use strict";
+const practiceQuestion=document.getElementById("practice-question");
+const practiceAnswer=document.getElementById("practice-answer");
+const status=document.getElementById("practice-status");
+const answerButton=document.getElementById("practice-button");
+let chosenAnswer="";
+if(practiceQuestion&&practiceAnswer&&answerButton){
+  const first=document.querySelector(".example");
+  function selectExample(example){
+    practiceQuestion.textContent=example.querySelector(".prompt").textContent.trim();
+    chosenAnswer=example.dataset.answer;
+    practiceAnswer.textContent=chosenAnswer;
+    practiceAnswer.hidden=true;
+    answerButton.hidden=false;
+    answerButton.disabled=false;
+    if(status)status.textContent="예제 질문을 선택했습니다.";
+  }
+  if(first){selectExample(first);if(status)status.textContent="";}
+  answerButton.addEventListener("click",()=>{
+    practiceAnswer.hidden=false;
+    answerButton.disabled=true;
+    if(status)status.textContent="미리 준비된 예시 답변을 확인했습니다.";
+  });
+  document.querySelectorAll("[data-practice]").forEach(button=>button.addEventListener("click",()=>{
+    selectExample(button.closest(".example"));
+    document.getElementById("practice-area").scrollIntoView({block:"nearest",behavior:"auto"});
+    answerButton.focus({preventScroll:true});
+  }));
+}
+async function copyPrompt(button){
+  const prompt=button.closest(".example").querySelector(".prompt").textContent.trim();
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(prompt);}
+    else{
+      const field=document.createElement("textarea");field.value=prompt;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();
+      const copied=document.execCommand("copy");field.remove();if(!copied)throw Error("copy failed");
+    }
+    button.textContent="복사 완료 ✓";
+    setTimeout(()=>{button.textContent="질문 복사";},2000);
+  }catch(e){
+    const range=document.createRange();range.selectNodeContents(button.closest(".example").querySelector(".prompt"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+    button.textContent="선택된 글을 복사하세요";
+  }
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",()=>copyPrompt(button)));
+document.querySelectorAll("[data-print]").forEach(button=>button.addEventListener("click",()=>window.print()));
+</script></body></html>
